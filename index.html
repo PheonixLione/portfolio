@@ -1,78 +1,275 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Pop-Art MTV Portfolio</title>
-    <!-- 90s thick marker font -->
-    <link href="https://fonts.googleapis.com/css2?family=Bangers&display=swap" rel="stylesheet">
-  </head>
-  <body>
-    <!-- Halftone semi-transparent global dot overlay -->
-    <div class="halftone-overlay"></div>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hero — Pop-Art Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&display=swap" rel="stylesheet">
+</head>
+<body>
 
-    <div class="website-container">
-      
-      <!-- HERO SECTION -->
-      <section id="hero" class="section hero">
-        <div class="jagged-bg cyan-jag"></div>
-        <div class="jagged-bg lime-jag"></div>
-        
-        <div class="kinetic-title-wrapper">
-          <h1 class="hero-title extruded-text">HELLO, I'M HERO!</h1>
-        </div>
+  <!-- Halftone overlay -->
+  <div class="halftone-overlay"></div>
 
-        <!-- Float vectors to be animated via JS/CSS -->
-        <img class="floater pop-boombox" src="/boombox.png" alt="Retro Boombox">
-        <img class="floater pop-notes" src="/musical_notes.png" alt="Musical Notes">
-        <img class="floater pop-squiggles" src="/squiggly_lines.png" alt="Squiggles">
-      </section>
+  <!-- ═══════════ NAVIGATION ═══════════ -->
+  <nav class="pop-nav">
+    <a href="#hero" class="nav-logo">HERO<span class="nav-dot">.</span></a>
+    <ul class="nav-links">
+      <li><a href="#hero">HOME</a></li>
+      <li><a href="#about">ABOUT</a></li>
+      <li><a href="#projects">PROJECTS</a></li>
+      <li><a href="#contact" class="nav-cta">CONTACT</a></li>
+    </ul>
+    <button class="nav-burger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </nav>
 
-      <!-- ABOUT SECTION -->
-      <section id="about" class="section about">
-        <div class="diagonal-split"></div>
-        <div class="about-content">
-          <h2 class="about-title outline-text slide-in-left">ABOUT ME</h2>
-          <p class="about-desc outline-text slide-in-right">I MAKE AWESOME STUFF!</p>
-        </div>
-        
-        <img class="floater pop-chest" src="/treasure_chest.png" alt="Treasure Chest">
-        <img class="floater pop-eyes" src="/blinking_eyeballs.png" alt="Blinking Eyeballs">
-        <img class="floater pop-pow" src="/pow_burst.png" alt="Pow Burst">
-        <img class="floater pop-speech" src="/speech_bubbles.png" alt="Speech Bubbles">
-      </section>
+  <!-- ═══════════ HERO SECTION ═══════════ -->
+  <section id="hero" class="section hero">
+    <div class="jagged-bg cyan-jag"></div>
+    <div class="jagged-bg lime-jag"></div>
 
-      <!-- PROJECTS SECTION -->
-      <section id="projects" class="section projects">
-        <div class="wavy-banner">
-          <h2 class="projects-title">ROBOTIC PROJECTS</h2>
-        </div>
-        
-        <div class="comic-panels">
-          <div class="panel">Project Alpha</div>
-          <div class="panel">Project Beta</div>
-          <div class="panel">Project Gamma</div>
-        </div>
-
-        <img class="floater pop-trophy" src="/winners_trophy.png" alt="Winner Trophy">
-        <img class="floater pop-airplane" src="/paper_airplane.png" alt="Paper Airplane">
-        <img class="floater pop-diamonds" src="/cartoon_diamonds.png" alt="Cartoon Diamonds">
-      </section>
-
-      <!-- CONTACT SECTION -->
-      <section id="contact" class="section contact">
-        <div class="contact-grid-overlay"></div>
-        <h2 class="contact-title bouncing-text">HOLLA AT YA BOY!</h2>
-        
-        <button class="cta-button shake-hover">HIT ME UP!</button>
-        
-        <img class="floater pop-eiffel" src="/eiffel_tower.png" alt="Eiffel Tower">
-        <img class="floater pop-lightning" src="/lightning_bolts.png" alt="Lightning Bolts">
-      </section>
-      
+    <div class="hero-title-wrapper">
+      <p class="hero-subtitle">CREATIVE DEVELOPER</p>
+      <h1 class="hero-title extruded-text kinetic">HELLO, I'M HERO!</h1>
+      <p class="hero-tagline">I BUILD RAD DIGITAL EXPERIENCES</p>
+      <div class="hero-cta-group">
+        <a href="#projects" class="cta-btn primary">SEE MY WORK</a>
+        <a href="#contact" class="cta-btn secondary">LET'S TALK</a>
+      </div>
     </div>
-    
-    <script type="module" src="/main.js"></script>
-  </body>
+
+    <!-- Floating 2D vectors -->
+    <img class="floater pop-boombox" src="/boombox.png" alt="">
+    <img class="floater pop-notes" src="/musical_notes.png" alt="">
+    <img class="floater pop-squiggles" src="/squiggly_lines.png" alt="">
+    <img class="floater pop-cassette" src="/cassette_tape.png" alt="">
+
+    <div class="scroll-hint">
+      <span>SCROLL</span>
+      <div class="scroll-arrow">▼</div>
+    </div>
+  </section>
+
+  <!-- ═══════════ ABOUT SECTION ═══════════ -->
+  <section id="about" class="section about">
+    <div class="diagonal-split"></div>
+
+    <div class="about-content">
+      <div class="about-text">
+        <h2 class="about-title outlined-text">ABOUT ME</h2>
+        <p class="about-p1 outlined-text">Yo! I'm a creative developer who loves building</p>
+        <p class="about-p2 outlined-text">awesome digital experiences with clean code</p>
+        <p class="about-p3 outlined-text">and bold designs. I make stuff that pops!</p>
+
+        <div class="about-stats">
+          <div class="stat-box">
+            <span class="stat-num" data-target="5">0</span>
+            <span class="stat-lbl">Years Exp</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num" data-target="50">0</span>
+            <span class="stat-lbl">Projects</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num" data-target="30">0</span>
+            <span class="stat-lbl">Clients</span>
+          </div>
+        </div>
+      </div>
+      <div class="about-graphic">
+        <img src="/retro_computer.png" alt="" class="about-main-img">
+      </div>
+    </div>
+
+    <!-- Cutout graphics -->
+    <img class="floater pop-chest" src="/treasure_chest.png" alt="">
+    <img class="floater pop-eyes" src="/blinking_eyeballs.png" alt="">
+    <img class="floater pop-pow" src="/pow_burst.png" alt="">
+    <img class="floater pop-speech" src="/speech_bubbles.png" alt="">
+  </section>
+
+  <!-- ═══════════ SKILLS SECTION ═══════════ -->
+  <section id="skills" class="section skills">
+    <h2 class="section-title skills-heading">MY POWERS</h2>
+
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-emoji">⚡</div>
+        <h3>FRONTEND</h3>
+        <div class="skill-bar-wrap">
+          <span class="skill-lbl">JavaScript</span>
+          <div class="skill-bar"><div class="skill-fill" style="--w:95%"></div></div>
+        </div>
+        <div class="skill-bar-wrap">
+          <span class="skill-lbl">React</span>
+          <div class="skill-bar"><div class="skill-fill" style="--w:90%"></div></div>
+        </div>
+        <div class="skill-bar-wrap">
+          <span class="skill-lbl">CSS / SASS</span>
+          <div class="skill-bar"><div class="skill-fill" style="--w:85%"></div></div>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-emoji">🔧</div>
+        <h3>BACKEND</h3>
+        <div class="skill-bar-wrap">
+          <span class="skill-lbl">Node.js</span>
+          <div class="skill-bar"><div class="skill-fill" style="--w:88%"></div></div>
+        </div>
+        <div class="skill-bar-wrap">
+          <span class="skill-lbl">Python</span>
+          <div class="skill-bar"><div class="skill-fill" style="--w:82%"></div></div>
+        </div>
+        <div class="skill-bar-wrap">
+          <span class="skill-lbl">Databases</span>
+          <div class="skill-bar"><div class="skill-fill" style="--w:80%"></div></div>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-emoji">🎨</div>
+        <h3>CREATIVE</h3>
+        <div class="skill-bar-wrap">
+          <span class="skill-lbl">UI / UX</span>
+          <div class="skill-bar"><div class="skill-fill" style="--w:92%"></div></div>
+        </div>
+        <div class="skill-bar-wrap">
+          <span class="skill-lbl">Animation</span>
+          <div class="skill-bar"><div class="skill-fill" style="--w:87%"></div></div>
+        </div>
+        <div class="skill-bar-wrap">
+          <span class="skill-lbl">3D / Graphics</span>
+          <div class="skill-bar"><div class="skill-fill" style="--w:78%"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <img class="floater pop-gameboy" src="/gameboy_console.png" alt="">
+    <img class="floater pop-lightning" src="/lightning_bolts.png" alt="">
+  </section>
+
+  <!-- ═══════════ PROJECTS SECTION ═══════════ -->
+  <section id="projects" class="section projects">
+    <div class="wavy-banner">
+      <h2 class="projects-heading">ROBOTIC PROJECTS</h2>
+    </div>
+
+    <div class="comic-panels">
+      <div class="panel">
+        <span class="panel-num">01</span>
+        <img src="/cassette_tape.png" alt="" class="panel-icon">
+        <h3>E-Commerce App</h3>
+        <p>Full-stack shopping platform with React &amp; Node.js</p>
+        <div class="panel-tags"><span>React</span><span>Node</span><span>MongoDB</span></div>
+        <div class="panel-links"><a href="#">Live ↗</a><a href="#">Code →</a></div>
+      </div>
+
+      <div class="panel">
+        <span class="panel-num">02</span>
+        <img src="/paper_airplane.png" alt="" class="panel-icon">
+        <h3>Chat Application</h3>
+        <p>Real-time messaging with WebSockets &amp; Express</p>
+        <div class="panel-tags"><span>Socket.io</span><span>Express</span></div>
+        <div class="panel-links"><a href="#">Live ↗</a><a href="#">Code →</a></div>
+      </div>
+
+      <div class="panel">
+        <span class="panel-num">03</span>
+        <img src="/eiffel_tower.png" alt="" class="panel-icon">
+        <h3>Travel Planner</h3>
+        <p>Interactive trip planning with map integration</p>
+        <div class="panel-tags"><span>Next.js</span><span>Mapbox</span></div>
+        <div class="panel-links"><a href="#">Live ↗</a><a href="#">Code →</a></div>
+      </div>
+
+      <div class="panel">
+        <span class="panel-num">04</span>
+        <img src="/skater_dude.png" alt="" class="panel-icon">
+        <h3>Fitness Tracker</h3>
+        <p>Workout logging app with progress charts</p>
+        <div class="panel-tags"><span>React Native</span><span>Firebase</span></div>
+        <div class="panel-links"><a href="#">Live ↗</a><a href="#">Code →</a></div>
+      </div>
+
+      <div class="panel">
+        <span class="panel-num">05</span>
+        <img src="/winners_trophy.png" alt="" class="panel-icon">
+        <h3>Leaderboard API</h3>
+        <p>High-performance REST API for gaming rankings</p>
+        <div class="panel-tags"><span>Go</span><span>Redis</span></div>
+        <div class="panel-links"><a href="#">Live ↗</a><a href="#">Code →</a></div>
+      </div>
+
+      <div class="panel">
+        <span class="panel-num">06</span>
+        <img src="/treasure_chest.png" alt="" class="panel-icon">
+        <h3>NFT Gallery</h3>
+        <p>Web3 portfolio dashboard for NFT collections</p>
+        <div class="panel-tags"><span>Vue.js</span><span>Ethers</span></div>
+        <div class="panel-links"><a href="#">Live ↗</a><a href="#">Code →</a></div>
+      </div>
+    </div>
+
+    <!-- Floating elements -->
+    <img class="floater pop-trophy" src="/winners_trophy.png" alt="">
+    <img class="floater pop-airplane" src="/paper_airplane.png" alt="">
+    <img class="floater pop-diamonds" src="/cartoon_diamonds.png" alt="">
+  </section>
+
+  <!-- ═══════════ CONTACT SECTION ═══════════ -->
+  <section id="contact" class="section contact">
+    <div class="contact-grid-overlay"></div>
+
+    <div class="contact-content">
+      <h2 class="contact-title bounce">HOLLA AT YA BOY!</h2>
+      <p class="contact-sub">Got a project in mind? Drop me a line and let's create something awesome!</p>
+
+      <form class="contact-form" id="contactForm">
+        <div class="form-field">
+          <label for="name">YOUR NAME</label>
+          <input type="text" id="name" name="name" placeholder="Name" required>
+        </div>
+        <div class="form-field">
+          <label for="email">YOUR EMAIL</label>
+          <input type="email" id="email" name="email" placeholder="Email" required>
+        </div>
+        <div class="form-field">
+          <label for="message">YOUR MESSAGE</label>
+          <textarea id="message" name="message" rows="5" placeholder="Say something rad!" required></textarea>
+        </div>
+        <button type="submit" class="cta-btn submit-btn">SEND IT! 🚀</button>
+      </form>
+
+      <div class="social-strip">
+        <a href="#" class="social-tag">GitHub</a>
+        <a href="#" class="social-tag">LinkedIn</a>
+        <a href="#" class="social-tag">Twitter</a>
+        <a href="#" class="social-tag">Dribbble</a>
+      </div>
+    </div>
+
+    <div class="contact-details">
+      <div class="contact-detail">
+        <span class="cd-lbl">Email</span>
+        <a href="mailto:hello@hero.dev" class="cd-val">hello@hero.dev</a>
+      </div>
+      <div class="contact-detail">
+        <span class="cd-lbl">Location</span>
+        <span class="cd-val">Earth 🌍</span>
+      </div>
+    </div>
+
+    <img class="floater pop-eiffel" src="/eiffel_tower.png" alt="">
+    <img class="floater pop-lightning2" src="/lightning_bolts.png" alt="">
+  </section>
+
+  <!-- ═══════════ FOOTER ═══════════ -->
+  <footer class="pop-footer">
+    <p>&copy; 2026 HERO — BUILT WITH 💜 AND ☕</p>
+    <a href="#hero" class="back-top">BACK TO TOP ↑</a>
+  </footer>
+
+  <script type="module" src="/main.js"></script>
+</body>
 </html>
