@@ -1,0 +1,320 @@
+/* =========================================================
+   GLOBAL RESET AND STOP-MOTION DEFAULTS
+   ========================================================= */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Bangers', sans-serif;
+    /* No smooth scrolling / smooth transitions */
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+  
+  :root {
+    --magenta: #FF00FF;
+    --cyan: #00FFFF;
+    --yellow: #FFFF00;
+    --lime: #00FF00;
+    --purple: #800080;
+    --orange: #FFA500;
+    --black: #000000;
+    --white: #FFFFFF;
+    --shadow: 8px 8px 0px var(--black);
+    --thick-border: 6px solid var(--black);
+  }
+  
+  html, body {
+    width: 100%;
+    overflow-x: hidden;
+    background-color: var(--black);
+    color: var(--white);
+  }
+  
+  /* =========================================================
+     HALFTONE DOTS OVERLAY
+     ========================================================= */
+  .halftone-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none;
+    background-image: radial-gradient(var(--black) 10%, transparent 11%), 
+                      radial-gradient(var(--black) 10%, transparent 11%);
+    background-size: 8px 8px;
+    background-position: 0 0, 4px 4px;
+    opacity: 0.15;
+    mix-blend-mode: multiply;
+    z-index: 9999;
+  }
+  
+  /* =========================================================
+     SECTIONS
+     ========================================================= */
+  .section {
+    position: relative;
+    width: 100vw;
+    min-height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-bottom: var(--thick-border);
+  }
+  
+  .floater {
+    position: absolute;
+    z-index: 10;
+    mix-blend-mode: multiply; /* Works best for vectors on solid white backgrounds matching our solid neon backgrounds */
+  }
+  
+  /* =========================================================
+     HERO SECTION
+     ========================================================= */
+  .hero {
+    background-color: var(--magenta);
+    z-index: 1;
+  }
+  
+  .jagged-bg {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    z-index: 0;
+    border: var(--thick-border);
+  }
+  
+  .cyan-jag {
+    background-color: var(--cyan);
+    top: 10%; right: 10%;
+    clip-path: polygon(10% 0%, 100% 20%, 90% 100%, 0% 80%);
+  }
+  
+  .lime-jag {
+    background-color: var(--lime);
+    bottom: 10%; left: 10%;
+    clip-path: polygon(0% 20%, 80% 0%, 100% 90%, 20% 100%);
+  }
+  
+  .kinetic-title-wrapper {
+    position: relative;
+    z-index: 5;
+    animation: kinetic-scale 2s infinite steps(12, end);
+  }
+  
+  .kinetic-title-wrapper::before, .kinetic-title-wrapper::after {
+    display: none; /* Can add additional outlines if needed */
+  }
+  
+  .extruded-text {
+    font-size: 8rem;
+    color: var(--white);
+    -webkit-text-stroke: 4px var(--black);
+    text-shadow: 
+      2px 2px 0 var(--purple), 
+      4px 4px 0 var(--purple), 
+      6px 6px 0 var(--purple), 
+      8px 8px 0 var(--purple), 
+      10px 10px 0 var(--black),
+      12px 12px 0 var(--black);
+    text-align: center;
+    line-height: 1;
+  }
+  
+  @keyframes kinetic-scale {
+    0%   { transform: scale(0); }
+    30%  { transform: scale(1.2); }
+    50%  { transform: scale(1.0); }
+    100% { transform: scale(1.0); }
+  }
+  
+  @keyframes float-rotate {
+    0%   { transform: translateY(0) rotate(0deg); }
+    25%  { transform: translateY(-20px) rotate(10deg); }
+    50%  { transform: translateY(0) rotate(20deg); }
+    75%  { transform: translateY(20px) rotate(10deg); }
+    100% { transform: translateY(0) rotate(0deg); }
+  }
+  
+  /* =========================================================
+     ABOUT SECTION
+     ========================================================= */
+  .about {
+    /* Diagonal split Bright Yellow top, Deep Blue bottom */
+    background: linear-gradient(135deg, var(--yellow) 50%, var(--purple) 50%);
+  }
+  
+  .about-content {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    z-index: 5;
+  }
+  
+  .outline-text {
+    font-size: 6rem;
+    color: transparent;
+    -webkit-text-stroke: 4px #0000FF; /* Thick blue outline */
+    text-shadow: none; /* Just outline */
+  }
+  
+  .about-title {
+    color: var(--white);
+    -webkit-text-stroke: 4px var(--black);
+    text-shadow: 4px 4px 0px #0000FF, 8px 8px 0px var(--black);
+    animation: slide-in-hard-left 3s forwards steps(5, end);
+  }
+  
+  .about-desc {
+    animation: slide-in-hard-right 3s forwards steps(5, end);
+  }
+  
+  @keyframes slide-in-hard-left {
+    0% { transform: translateX(-200%); }
+    100% { transform: translateX(0); }
+  }
+  
+  @keyframes slide-in-hard-right {
+    0% { transform: translateX(200%); }
+    100% { transform: translateX(0); }
+  }
+  
+  /* =========================================================
+     PROJECTS SECTION
+     ========================================================= */
+  .projects {
+    background-color: var(--orange);
+    animation: flicker-bg 1s infinite steps(2, end);
+  }
+  
+  @keyframes flicker-bg {
+    0%, 49% { background-color: var(--orange); }
+    50%, 100% { background-color: var(--purple); }
+  }
+  
+  .wavy-banner {
+    background-color: var(--black);
+    padding: 10px 40px;
+    transform: rotate(-3deg);
+    margin-bottom: 50px;
+    border: 4px solid var(--white);
+    animation: wave-distort 2s infinite steps(6, end);
+  }
+  
+  @keyframes wave-distort {
+    0% { transform: rotate(-3deg) scaleY(1); }
+    50% { transform: rotate(-5deg) scaleY(1.1); }
+    100% { transform: rotate(-3deg) scaleY(1); }
+  }
+  
+  .projects-title {
+    font-size: 4rem;
+    color: var(--yellow);
+    -webkit-text-stroke: 2px var(--black);
+  }
+  
+  .comic-panels {
+    display: flex;
+    gap: 20px;
+    z-index: 5;
+  }
+  
+  .panel {
+    width: 200px;
+    height: 250px;
+    background-color: var(--white);
+    border: var(--thick-border);
+    border-radius: 2px;
+    color: var(--black);
+    font-size: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 6px 6px 0px var(--magenta);
+    transform: rotate(2deg);
+  }
+  .panel:nth-child(2) {
+    transform: translateY(20px) rotate(-1deg);
+    box-shadow: 6px 6px 0px var(--cyan);
+  }
+  .panel:nth-child(3) {
+    transform: rotate(3deg);
+    box-shadow: 6px 6px 0px var(--lime);
+  }
+  
+  /* =========================================================
+     CONTACT SECTION
+     ========================================================= */
+  .contact {
+    background-color: var(--lime);
+  }
+  
+  .contact-grid-overlay {
+    position: absolute;
+    width: 100%; height: 100%;
+    /* Grid paper + mathematical formulas via background images (using CSS linear gradients and textual noise if needed, but a simple grid works for layout) */
+    background-image: linear-gradient(var(--white) 2px, transparent 2px),
+                      linear-gradient(90deg, var(--white) 2px, transparent 2px);
+    background-size: 50px 50px;
+    opacity: 0.3;
+    pointer-events: none;
+    z-index: 1;
+  }
+  
+  .bouncing-text {
+    font-size: 6rem;
+    color: var(--magenta);
+    -webkit-text-stroke: 3px var(--black);
+    text-shadow: 6px 6px 0px var(--black);
+    z-index: 5;
+    animation: block-bounce 1s infinite steps(6, end);
+    margin-bottom: 40px;
+  }
+  
+  @keyframes block-bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-30px); }
+  }
+  
+  .cta-button {
+    font-size: 3rem;
+    padding: 20px 40px;
+    background-color: var(--cyan);
+    color: var(--black);
+    border: var(--thick-border);
+    box-shadow: 10px 10px 0px var(--black);
+    cursor: pointer;
+    z-index: 5;
+  }
+  
+  .cta-button:hover {
+    animation: shake-fury 0.1s infinite steps(2, end);
+    background-color: var(--black);
+    color: var(--cyan);
+    box-shadow: 10px 10px 0px var(--white); /* Invert colors */
+  }
+  
+  @keyframes shake-fury {
+    0% { transform: translate(4px, 4px) rotate(2deg); }
+    50% { transform: translate(-4px, -4px) rotate(-2deg); }
+    100% { transform: translate(4px, -4px) rotate(2deg); }
+  }
+
+/* =========================================================
+   FLOATERS POSITIONING
+   ========================================================= */
+.pop-boombox { bottom: 10%; right: 15%; width: 400px; }
+.pop-notes { top: 10%; left: 5%; width: 250px; }
+.pop-squiggles { top: 40%; right: 2%; width: 150px; }
+
+.pop-chest { bottom: 5%; left: 10%; width: 400px; }
+.pop-eyes { top: 20%; right: 10%; width: 300px; }
+.pop-pow { top: 5%; left: 35%; width: 200px; z-index: 2; }
+.pop-speech { bottom: 20%; right: 35%; width: 220px; }
+
+.pop-trophy { bottom: 5%; left: 10%; width: 350px; }
+.pop-airplane { top: 5%; right: 15%; width: 250px; }
+.pop-diamonds { bottom: 50%; left: 5%; width: 200px; }
+
+.pop-eiffel { bottom: -5px; left: 10%; width: 450px; }
+.pop-lightning { top: 5%; right: 5%; width: 400px; z-index: 1; pointer-events: none; }
